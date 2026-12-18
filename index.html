@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mariiii, tienes un regalo 🎁</title>
+  <meta name="description" content="Un regalo de Navidad hecho a mano (bueno, a código).">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#5b21b6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mariiii, tienes un regalo 🎁">
+  <meta property="og:description" content="Ábrelo. Hay fotos, recochas y planes para 2027.">
+  <meta property="og:url" content="https://fungio022.github.io/navidad-2026/">
+  <meta property="og:image" content="https://fungio022.github.io/navidad-2026/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="cerrado">
+  <!-- Fondo: lavanda, girasoles y nieve que caen -->
+  <div class="caida" aria-hidden="true"></div>
+
+  <!-- 1. El regalo cerrado -->
+  <div class="portada" id="portada">
+    <p class="portada__para">Para: <strong class="js-nombre">Mariiii</strong></p>
+    <button class="caja" id="caja" type="button" aria-label="Abrir el regalo">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g class="caja__cuerpo">
+          <rect x="35" y="90" width="130" height="95" rx="10" fill="#7c3aed"/>
+          <rect x="35" y="90" width="130" height="18" fill="#6d28d9"/>
+          <rect x="88" y="90" width="24" height="95" fill="#facc15"/>
+          <circle cx="60" cy="140" r="5" fill="#c4b5fd"/><circle cx="140" cy="160" r="5" fill="#c4b5fd"/>
+          <circle cx="135" cy="125" r="3.5" fill="#ede9fe"/><circle cx="62" cy="170" r="3.5" fill="#ede9fe"/>
+        </g>
+        <g class="caja__tapa">
+          <rect x="25" y="65" width="150" height="30" rx="8" fill="#8b5cf6"/>
+          <rect x="88" y="65" width="24" height="30" fill="#fde047"/>
+          <path d="M100 66 C 70 20, 40 40, 62 62 C 72 70, 90 68, 100 66 Z" fill="#facc15"/>
+          <path d="M100 66 C 130 20, 160 40, 138 62 C 128 70, 110 68, 100 66 Z" fill="#facc15"/>
+          <circle cx="100" cy="64" r="9" fill="#eab308"/>
+        </g>
+      </svg>
+    </button>
+    <h1 class="portada__titulo">Tienes un regalo</h1>
+    <p class="portada__pista">Tócalo para abrirlo 👆</p>
+  </div>
+
+  <!-- 2. Saludo y medidor de humor -->
+  <header class="hero" id="inicio">
+    <p class="hero__antes">Feliz Navidad,</p>
+    <h1 class="hero__nombre" id="nombre-animado">Mariiii</h1>
+    <p class="hero__sub">Un regalo hecho a mano (bueno, a código) para la persona más rumbera, recochera y subecerros que conozco 💜</p>
+
+    <section class="humor tarjeta" aria-labelledby="humor-titulo">
+      <h2 id="humor-titulo" class="humor__titulo">Medidor oficial de humor</h2>
+      <div class="humor__pantalla" aria-live="polite">
+        <span class="humor__emoji" id="humor-emoji">🎁</span>
+        <p class="humor__nombre" id="humor-nombre">¿De qué humor estás hoy?</p>
+        <p class="humor__texto" id="humor-texto">Dicen los expertos que cambias de humor 7 veces al día. Vamos a comprobarlo.</p>
+      </div>
+      <div class="humor__puntos" id="humor-puntos" aria-hidden="true"></div>
+      <p class="humor__contador" id="humor-contador">Cambios de humor hoy: 0 de 7</p>
+      <button class="boton" id="humor-boton" type="button">Cambiar de humor 🔄</button>
+    </section>
+
+    <a class="bajar" href="#historia" aria-label="Seguir bajando">
+      <span>Baja, que hay más</span>
+      <span class="bajar__flecha" aria-hidden="true">↓</span>
+    </a>
+  </header>
+
+  <main>
+    <!-- 3. Historia -->
+    <section class="seccion" id="historia">
+      <h2 class="seccion__titulo">Cómo llegamos hasta aquí</h2>
+      <p class="seccion__sub">Cuatro meses resumidos en ocho paradas</p>
+      <ol class="linea" id="linea"></ol>
+    </section>
+
+    <!-- 4. Álbum -->
+    <section class="seccion" id="album">
+      <h2 class="seccion__titulo">El álbum oficial</h2>
+      <p class="seccion__sub">Toca una foto para verla en grande</p>
+      <div class="polaroids" id="polaroids"></div>
+    </section>
+
+    <!-- 5. Chistes internos -->
+    <section class="seccion" id="chistes">
+      <h2 class="seccion__titulo">Cosas que solo nosotros entendemos</h2>
+      <p class="seccion__sub">Toca cada carta para voltearla · <span id="volteadas">0</span>/<span id="total-cartas">8</span></p>
+      <div class="cartas" id="cartas"></div>
+    </section>
+
+    <!-- 6. Planes 2027 -->
+    <section class="seccion" id="planes">
+      <h2 class="seccion__titulo">Planes para 2027</h2>
+      <p class="seccion__sub">“Si tú eres pájaro, yo soy pájaro” 🐦<br>Elige todos los que quieras y añade los tuyos.</p>
+      <div class="planes" id="lista-planes" role="group" aria-label="Planes para 2027"></div>
+      <form class="propio tarjeta" id="form-propio" autocomplete="off">
+        <label for="plan-propio">¿Se me olvidó alguno? Añádelo tú:</label>
+        <div class="propio__fila">
+          <input id="plan-propio" type="text" maxlength="90" placeholder="Ej.: aprender a bailar salsa juntos">
+          <button class="boton boton--pequeno" type="submit">Añadir ➕</button>
+        </div>
+        <ul class="propio__lista" id="planes-propios"></ul>
+      </form>
+      <p class="contador-planes" id="contador-planes" aria-live="polite">Planes elegidos: 0</p>
+    </section>
+
+    <!-- 7. Elegir regalo -->
+    <section class="seccion" id="elige">
+      <h2 class="seccion__titulo">Elige tu regalo de Navidad</h2>
+      <p class="seccion__sub">Solo uno. Piénsalo bien… aunque igual vas a cambiar de opinión 7 veces.</p>
+      <div class="regalos" id="lista-regalos" role="radiogroup" aria-label="Opciones de regalo"></div>
+    </section>
+
+    <!-- 8. Enviar -->
+    <section class="seccion" id="enviar">
+      <h2 class="seccion__titulo">Último paso: mándamelo</h2>
+      <p class="seccion__sub">Toca el botón y WhatsApp se abre con tus respuestas ya escritas. Revisas, eliges mi chat y le das enviar.</p>
+      <div class="resumen tarjeta">
+        <h3>Tu resumen</h3>
+        <dl>
+          <dt>Humor actual</dt><dd id="res-humor">Sin medir todavía</dd>
+          <dt>Planes para 2027</dt><dd><ul id="res-planes"><li class="vacio">Ninguno todavía</li></ul></dd>
+          <dt>Regalo elegido</dt><dd id="res-regalo">Ninguno todavía</dd>
+        </dl>
+      </div>
+      <div class="acciones">
+        <button class="boton boton--whatsapp" id="boton-whatsapp" type="button">Mandármelo por WhatsApp 💬</button>
+        <button class="boton boton--claro" id="boton-copiar" type="button">Copiar el mensaje 📋</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Hecho con 💜 (y mucho código) para <span class="js-nombre">Mariiii</span> · Navidad 2026</p>
+    <button class="pie__huevo" id="huevo" type="button">¿Esto quedó muy largo? 🤔</button>
+    <p class="pie__licencia">Código libre con <a href="LICENSE">licencia MIT</a>. Las fotos son nuestras 📸</p>
+  </footer>
+
+  <!-- Visor de fotos -->
+  <dialog class="visor" id="visor" aria-label="Foto en grande">
+    <button class="visor__cerrar" type="button" data-cerrar aria-label="Cerrar">✕</button>
+    <button class="visor__nav visor__nav--ant" type="button" data-paso="-1" aria-label="Foto anterior">‹</button>
+    <figure>
+      <img id="visor-img" alt="">
+      <figcaption id="visor-texto"></figcaption>
+    </figure>
+    <button class="visor__nav visor__nav--sig" type="button" data-paso="1" aria-label="Foto siguiente">›</button>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/contenido.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
